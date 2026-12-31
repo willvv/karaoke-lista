@@ -48,7 +48,7 @@ function draw(){
 async function load(){try{
   const r=await fetch(URL_+'?t='+Math.floor(Date.now()/6e4),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();
   D=j.songs.map(([l,a,t],i)=>({l,a,t,i,k:norm(a+' '+t)}));
-  $('st').textContent=D.length+' canciones. Actualizada: '+new Date(j.updated).toLocaleString('es',{dateStyle:'medium',timeStyle:'short'})+(j.done?'. Lista completa.':'. Se siguen agregando.');draw();
+  $('st').textContent=D.length+' canciones. Actualizada: '+new Date(j.updated).toLocaleString('es',{dateStyle:'medium',timeStyle:'short'})+(j.done?'. Lista completa.':j.paused?'. Ahora solo se agregan pedidos.':'. Se siguen agregando.');draw();
   R=j.requests||{};$('f').hidden=!!j.done;$('r').hidden=!!j.done&&!mine.length;mineDraw()
 }catch(e){if(!D.length)$('st').textContent='No se pudo cargar la lista. Revisa tu conexión y recarga la página.'}}
 $('q').oninput=draw;$('o').onchange=draw;document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{lang=b.dataset.l;draw()});
